@@ -1,8 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
 <FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:background="#101010">
+    android:background="#17151A">
 
     <androidx.camera.view.PreviewView
         android:id="@+id/preview_view"
@@ -10,53 +11,112 @@
         android:layout_height="match_parent"
         app:scaleType="fillCenter" />
 
+    <!-- Brand header: a quiet overlay keeps the live preview in focus. -->
     <LinearLayout
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:layout_gravity="top"
         android:gravity="center_vertical"
         android:orientation="horizontal"
-        android:paddingStart="20dp"
-        android:paddingTop="16dp"
-        android:paddingEnd="16dp"
-        android:paddingBottom="16dp"
-        android:background="#99000000">
+        android:paddingStart="24dp"
+        android:paddingTop="28dp"
+        android:paddingEnd="24dp"
+        android:paddingBottom="20dp"
+        android:background="#880F0D11">
 
-        <TextView
+        <LinearLayout
             android:layout_width="0dp"
             android:layout_height="wrap_content"
             android:layout_weight="1"
-            android:text="Galemera"
-            android:textColor="#FFFFFF"
-            android:textSize="21sp"
-            android:textStyle="bold" />
+            android:orientation="vertical">
 
-        <Button
-            android:id="@+id/gallery_button"
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="Galemera"
+                android:textColor="#FFF9F2"
+                android:textSize="25sp"
+                android:fontFamily="sans"
+                android:textStyle="bold"
+                android:letterSpacing="0.02" />
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="3dp"
+                android:text="CAPTURER · REVIVRE"
+                android:textColor="#D9C9C1"
+                android:textSize="10sp"
+                android:letterSpacing="0.18" />
+        </LinearLayout>
+
+        <TextView
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:minHeight="48dp"
-            android:text="Galerie"
-            android:textAllCaps="false" />
+            android:paddingStart="12dp"
+            android:paddingTop="8dp"
+            android:paddingEnd="12dp"
+            android:paddingBottom="8dp"
+            android:background="@drawable/bg_camera_badge"
+            android:text="●  PHOTO"
+            android:textColor="#FFF9F2"
+            android:textSize="11sp"
+            android:textStyle="bold"
+            android:letterSpacing="0.08" />
     </LinearLayout>
 
+    <!-- Recent images and camera controls share a single warm surface. -->
     <LinearLayout
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:layout_gravity="bottom"
-        android:gravity="center_horizontal"
         android:orientation="vertical"
-        android:paddingTop="12dp"
-        android:paddingBottom="20dp"
-        android:background="#99000000">
+        android:paddingTop="18dp"
+        android:paddingBottom="24dp"
+        android:background="@drawable/bg_camera_panel">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:gravity="center_vertical"
+            android:orientation="horizontal"
+            android:paddingStart="22dp"
+            android:paddingEnd="22dp">
+
+            <TextView
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:text="Récemment"
+                android:textColor="#29232A"
+                android:textSize="18sp"
+                android:textStyle="bold" />
+
+            <Button
+                android:id="@+id/gallery_button"
+                android:layout_width="wrap_content"
+                android:layout_height="40dp"
+                android:minWidth="0dp"
+                android:minHeight="0dp"
+                android:paddingStart="16dp"
+                android:paddingEnd="16dp"
+                android:background="@drawable/bg_gallery_button"
+                android:text="Toute la galerie  ›"
+                android:textAllCaps="false"
+                android:textColor="#FFF9F2"
+                android:textSize="12sp"
+                android:textStyle="bold" />
+        </LinearLayout>
 
         <HorizontalScrollView
             android:layout_width="match_parent"
-            android:layout_height="76dp"
+            android:layout_height="80dp"
+            android:layout_marginTop="12dp"
             android:clipToPadding="false"
-            android:paddingStart="12dp"
-            android:paddingEnd="12dp"
-            android:scrollbars="none">
+            android:fillViewport="false"
+            android:scrollbars="none"
+            android:paddingStart="18dp"
+            android:paddingEnd="18dp">
 
             <LinearLayout
                 android:id="@+id/recent_photos"
@@ -66,15 +126,42 @@
                 android:orientation="horizontal" />
         </HorizontalScrollView>
 
-        <Button
-            android:id="@+id/capture_button"
-            android:layout_width="wrap_content"
+        <View
+            android:layout_width="match_parent"
+            android:layout_height="1dp"
+            android:layout_marginStart="22dp"
+            android:layout_marginTop="15dp"
+            android:layout_marginEnd="22dp"
+            android:background="#E6DCD3" />
+
+        <LinearLayout
+            android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_marginTop="10dp"
-            android:minWidth="150dp"
-            android:minHeight="52dp"
-            android:text="●  Prendre une photo"
-            android:textAllCaps="false"
-            android:textSize="16sp" />
+            android:layout_marginTop="15dp"
+            android:gravity="center_vertical"
+            android:orientation="horizontal"
+            android:paddingStart="22dp"
+            android:paddingEnd="22dp">
+
+            <TextView
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:text="Le moment est à vous."
+                android:textColor="#756B70"
+                android:textSize="13sp" />
+
+            <Button
+                android:id="@+id/capture_button"
+                android:layout_width="68dp"
+                android:layout_height="68dp"
+                android:minWidth="0dp"
+                android:minHeight="0dp"
+                android:padding="0dp"
+                android:background="@drawable/bg_shutter"
+                android:contentDescription="Prendre une photo"
+                android:text=""
+                android:stateListAnimator="@null" />
+        </LinearLayout>
     </LinearLayout>
 </FrameLayout>
