@@ -5,4 +5,4 @@
 
 Native Android app in Kotlin that combines a camera preview, photo capture, and a local gallery.
 
-## To all developpers who want to participate, please contact me.
+## To all developpers who want to participate, please [contact me](mailto:librandro@proton.me).
